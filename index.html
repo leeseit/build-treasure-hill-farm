@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treasure Hill">
+  <meta name="theme-color" content="#0c0b09">
+  <title>House at Treasure Hill Farm</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg:         #0c0b09;
+      --surface:    #161512;
+      --surface2:   #1e1d1a;
+      --border:     #2e2c28;
+      --text:       #f0ece3;
+      --text-muted: #7a7670;
+      --orange:     #F26419;
+      --orange-dim: #7a3209;
+      --yellow:     #F5C842;
+      --yellow-dim: #6b5310;
+      --white:      #FAFAF7;
+
+      --font-title: 'Bebas Neue', Impact, sans-serif;
+      --font-ui:    'DM Sans', system-ui, sans-serif;
+      --font-mono:  'Space Mono', monospace;
+
+      --radius:     6px;
+      --gutter:     16px;
+      --safe-top:   env(safe-area-inset-top, 0px);
+      --safe-bot:   env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100dvh;
+      overscroll-behavior: none;
+    }
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ─── HAZARD STRIPE (decorative) ─────────────────────────── */
+    .hazard {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0px,
+        var(--yellow) 8px,
+        var(--bg) 8px,
+        var(--bg) 16px
+      );
+      opacity: 0.85;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: calc(var(--safe-top) + 10px) var(--gutter) 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .header-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .site-title {
+      font-family: var(--font-title);
+      font-size: clamp(20px, 5vw, 28px);
+      letter-spacing: 0.04em;
+      color: var(--white);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .header-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .header-count span {
+      color: var(--yellow);
+    }
+
+    /* ─── FILTER BAR ─────────────────────────────────────────── */
+    .filter-bar-wrap {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .tag-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .tag-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+    .tag-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .tag-btn .emoji { font-size: 13px; }
+
+    /* ─── MAIN CONTENT ───────────────────────────────────────── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 var(--gutter) calc(var(--safe-bot) + 24px);
+    }
+
+    /* ─── MONTH SECTION ──────────────────────────────────────── */
+    .month-section {
+      margin-top: 32px;
+    }
+    .month-section.hidden { display: none; }
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .month-label {
+      font-family: var(--font-title);
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .month-count-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--bg);
+      background: var(--orange);
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+    }
+    .month-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* ─── MEDIA GRID ─────────────────────────────────────────── */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .media-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    }
+
+    .media-card {
+      position: relative;
+      aspect-ratio: 1;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .media-card:hover {
+      transform: scale(1.02);
+      border-color: var(--orange);
+    }
+    .media-card:active { transform: scale(0.97); }
+    .media-card.filtered-out {
+      display: none;
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Video indicator */
+    .video-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 2px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--white);
+      backdrop-filter: blur(4px);
+    }
+    .video-play-icon {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 7px solid var(--orange);
+    }
+
+    /* Date chip on card */
+    .card-date {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--white);
+      background: rgba(0,0,0,0.7);
+      padding: 2px 6px;
+      border-radius: 3px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Milestone star */
+    .milestone-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 13px;
+    }
+
+    /* ─── EMPTY STATE ─────────────────────────────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+    .empty-icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── LIGHTBOX ───────────────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(8, 7, 6, 0.97);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 12px) 16px 10px;
+      flex-shrink: 0;
+    }
+    .lb-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .lb-counter em {
+      color: var(--orange);
+      font-style: normal;
+    }
+    .lb-close {
+      font-size: 20px;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--surface2);
+      transition: color 0.15s;
+    }
+    .lb-close:hover { color: var(--white); }
+
+    .lb-media-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .lb-media-wrap img,
+    .lb-media-wrap video {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .lb-media-wrap video {
+      pointer-events: all;
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 18px;
+      transition: background 0.15s;
+      z-index: 10;
+    }
+    .lb-arrow:hover { background: rgba(242,100,25,0.3); }
+    .lb-arrow-prev { left: 12px; }
+    .lb-arrow-next { right: 12px; }
+
+    @media (max-width: 480px) {
+      .lb-arrow { display: none; }
+    }
+
+    .lb-info {
+      flex-shrink: 0;
+      padding: 10px 16px calc(var(--safe-bot) + 16px);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .lb-date {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .lb-caption {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .lb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lb-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .lb-tag.equipment { border-color: var(--orange-dim); color: var(--orange); }
+    .lb-tag.milestone { border-color: var(--yellow-dim); color: var(--yellow); }
+
+    /* ─── INSTALL BANNER ─────────────────────────────────────── */
+    .install-banner {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--safe-bot) + 12px);
+      left: 12px;
+      right: 12px;
+      z-index: 200;
+      background: var(--surface2);
+      border: 1px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      animation: slideUp 0.3s ease;
+    }
+    .install-banner.show { display: flex; }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+    .install-text {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .install-text strong { color: var(--orange); }
+    .install-btn {
+      background: var(--orange);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .install-dismiss {
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    /* ─── PROGRESS BAR ───────────────────────────────────────── */
+    .progress-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .progress-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(to right, var(--orange), var(--yellow));
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--yellow);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ─── LOADING ────────────────────────────────────────────── */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--border);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── SCROLL FADE-IN ─────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="hazard"></div>
+    <div class="header-inner">
+      <svg class="header-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="6" fill="#1e1d1a"/>
+        <path d="M7 27L18 10L29 27H7Z" fill="#F26419" opacity="0.9"/>
+        <rect x="13" y="20" width="10" height="7" fill="#0c0b09"/>
+        <rect x="15" y="22" width="3" height="5" fill="#F5C842" opacity="0.7"/>
+        <rect x="19" y="22" width="3" height="5" fill="#F5C842" opacity="0.4"/>
+      </svg>
+      <div class="header-text">
+        <div class="site-title">House at Treasure Hill Farm</div>
+        <div class="site-subtitle">Build Journal</div>
+      </div>
+      <div class="header-count" id="headerCount">
+        <span id="visibleCount">52</span> items
+      </div>
+    </div>
+  </header>
+
+  <!-- PROGRESS STRIP -->
+  <div class="progress-strip">
+    <div class="progress-inner">
+      <div class="progress-label">Build Progress</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-pct">50%</div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar-wrap">
+    <div class="filter-bar" id="filterBar">
+      <button class="tag-btn active" data-tag="all">
+        <span class="emoji">📋</span> ALL
+      </button>
+      <button class="tag-btn" data-tag="heavy-equipment">
+        <span class="emoji">🚜</span> HEAVY EQUIPMENT
+      </button>
+      <button class="tag-btn" data-tag="excavator">
+        <span class="emoji">⛏️</span> EXCAVATOR
+      </button>
+      <button class="tag-btn" data-tag="bulldozer">
+        <span class="emoji">🚧</span> BULLDOZER
+      </button>
+      <!-- <button class="tag-btn" data-tag="dump-truck">
+        <span class="emoji">🚚</span> DUMP TRUCK
+      </button> -->
+      <!-- <button class="tag-btn" data-tag="crane">
+        <span class="emoji">🏗️</span> CRANE
+      </button> -->
+      <!-- <button class="tag-btn" data-tag="concrete-truck">
+        <span class="emoji">🔩</span> CONCRETE TRUCK
+      </button> -->
+      <button class="tag-btn" data-tag="milestone">
+        <span class="emoji">⭐</span> MILESTONES
+      </button>
+      <button class="tag-btn" data-tag="foundation">
+        <span class="emoji">🏠</span> FOUNDATION
+      </button>
+      <button class="tag-btn" data-tag="framing">
+        <span class="emoji">🪵</span> FRAMING
+      </button>
+      <button class="tag-btn" data-tag="roofing">
+        <span class="emoji">🏚️</span> ROOFING
+      </button>
+      <button class="tag-btn" data-tag="panorama">
+        <span class="emoji">🌅</span> PANORAMAS
+      </button>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <main class="content" id="timeline">
+    <div class="loading" id="loadingState">
+      <div class="spinner"></div>
+      <div class="loading-label">LOADING BUILD JOURNAL...</div>
+    </div>
+  </main>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🔍</div>
+    <div class="empty-label">No items match this filter</div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <div class="lb-header">
+      <div class="lb-counter">
+        <em id="lbCurrent">1</em> / <span id="lbTotal">52</span>
+      </div>
+      <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    </div>
+    <div class="lb-media-wrap" id="lbMediaWrap">
+      <button class="lb-arrow lb-arrow-prev" id="lbPrev" aria-label="Previous">‹</button>
+      <div id="lbMedia"></div>
+      <button class="lb-arrow lb-arrow-next" id="lbNext" aria-label="Next">›</button>
+    </div>
+    <div class="lb-info">
+      <div class="lb-date" id="lbDate"></div>
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-tags" id="lbTags"></div>
+    </div>
+  </div>
+
+  <!-- INSTALL BANNER -->
+  <div class="install-banner" id="installBanner">
+    <div class="install-text">
+      <strong>Add to Home Screen</strong><br>
+      View the build journal as an app
+    </div>
+    <button class="install-btn" id="installBtn">INSTALL</button>
+    <button class="install-dismiss" id="installDismiss" aria-label="Dismiss">✕</button>
+  </div>
+
+<script>
+  // ─── STATE ──────────────────────────────────────────────────
+  let allMedia = [];
+  let filteredMedia = [];
+  let activeTag = 'all';
+  let lbIndex = 0;
+  let deferredPrompt = null;
+
+  // Touch swipe state
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  // ─── EQUIPMENT TAGS (for special highlighting) ───────────────
+  const EQUIPMENT_TAGS = new Set([
+    'heavy-equipment','excavator','bulldozer',
+    'compactor','loader','concrete-truck','concrete-pump'
+  ]);
+  const MILESTONE_TAGS = new Set(['milestone']);
+
+  // ─── FORMAT DATE ─────────────────────────────────────────────
+  function formatDate(dateStr) {
+    const d = new Date(dateStr + 'T12:00:00');
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+  function formatMonthKey(dateStr) {
+    const d = new Date(dateStr + 'T12:00:00');
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  }
+  function shortDate(dateStr) {
+    const d = new Date(dateStr + 'T12:00:00');
+    return `${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getDate().toString().padStart(2,'0')}`;
+  }
+
+  // ─── GROUP BY MONTH ───────────────────────────────────────────
+  function groupByMonth(items) {
+    const groups = new Map();
+    items.forEach(item => {
+      const key = formatMonthKey(item.date);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+    return groups;
+  }
+
+  // ─── RENDER TIMELINE ──────────────────────────────────────────
+  function renderTimeline(items) {
+    const timeline = document.getElementById('timeline');
+    document.getElementById('loadingState')?.remove();
+    timeline.innerHTML = '';
+
+    const groups = groupByMonth(items);
+    let delay = 0;
+
+    groups.forEach((groupItems, monthLabel) => {
+      const section = document.createElement('section');
+      section.className = 'month-section fade-in';
+      section.dataset.month = monthLabel;
+
+      section.innerHTML = `
+        <div class="month-header">
+          <div class="month-label">${monthLabel}</div>
+          <div class="month-count-badge">${groupItems.length} ITEMS</div>
+          <div class="month-line"></div>
+        </div>
+        <div class="media-grid" id="grid-${monthLabel.replace(/\s+/g,'-')}"></div>
+      `;
+
+      timeline.appendChild(section);
+      const grid = section.querySelector('.media-grid');
+
+      groupItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+        card.dataset.id = item.id;
+        card.dataset.tags = item.tags.join(' ');
+
+        const isMilestone = item.tags.includes('milestone');
+        const isVideo = item.type === 'video';
+
+        let mediaEl;
+        if (isVideo) {
+          mediaEl = `<video src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} preload="none" playsinline muted></video>`;
+        } else {
+          mediaEl = `<img src="${item.src}" alt="${item.caption}" loading="lazy" decoding="async">`;
+        }
+
+        card.innerHTML = `
+          ${mediaEl}
+          ${isMilestone ? '<div class="milestone-badge">⭐</div>' : ''}
+          ${isVideo ? '<div class="video-badge"><div class="video-play-icon"></div>VIDEO</div>' : ''}
+          <div class="card-date">${shortDate(item.date)}</div>
+        `;
+
+        card.addEventListener('click', () => openLightbox(item.id));
+        grid.appendChild(card);
+      });
+
+      // Staggered fade-in
+      setTimeout(() => section.classList.add('visible'), delay);
+      delay += 80;
+    });
+
+    updateVisibleCount();
+    initIntersectionObserver();
+  }
+
+  // ─── FILTER ───────────────────────────────────────────────────
+  function applyFilter(tag) {
+    activeTag = tag;
+
+    document.querySelectorAll('.tag-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tag === tag);
+    });
+
+    if (tag === 'all') {
+      filteredMedia = allMedia;
+    } else {
+      filteredMedia = allMedia.filter(item => item.tags.includes(tag));
+    }
+
+    renderTimeline(filteredMedia);
+
+    const empty = document.getElementById('emptyState');
+    empty.classList.toggle('visible', filteredMedia.length === 0);
+  }
+
+  // ─── UPDATE COUNT ─────────────────────────────────────────────
+  function updateVisibleCount() {
+    document.getElementById('visibleCount').textContent = filteredMedia.length;
+  }
+
+  // ─── LIGHTBOX ─────────────────────────────────────────────────
+  function openLightbox(id) {
+    const idx = filteredMedia.findIndex(m => m.id === id);
+    if (idx === -1) return;
+    lbIndex = idx;
+    showLightboxItem();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    // Pause any playing video
+    const vid = lb.querySelector('video');
+    if (vid) vid.pause();
+  }
+
+  function showLightboxItem() {
+    const item = filteredMedia[lbIndex];
+    if (!item) return;
+
+    document.getElementById('lbCurrent').textContent = lbIndex + 1;
+    document.getElementById('lbTotal').textContent = filteredMedia.length;
+    document.getElementById('lbDate').textContent = formatDate(item.date);
+    document.getElementById('lbCaption').textContent = item.caption;
+
+    // Tags
+    const tagsEl = document.getElementById('lbTags');
+    tagsEl.innerHTML = item.tags.map(t => {
+      const cls = EQUIPMENT_TAGS.has(t) ? 'equipment' : MILESTONE_TAGS.has(t) ? 'milestone' : '';
+      return `<span class="lb-tag ${cls}">#${t}</span>`;
+    }).join('');
+
+    // Media
+    const mediaEl = document.getElementById('lbMedia');
+    mediaEl.innerHTML = '';
+    if (item.type === 'video') {
+      const vid = document.createElement('video');
+      vid.src = item.src;
+      if (item.poster) vid.poster = item.poster;
+      vid.controls = true;
+      vid.playsinline = true;
+      vid.style.maxWidth = '100%';
+      vid.style.maxHeight = 'calc(100dvh - 200px)';
+      mediaEl.appendChild(vid);
+    } else {
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.caption;
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = 'calc(100dvh - 200px)';
+      img.style.objectFit = 'contain';
+      mediaEl.appendChild(img);
+    }
+
+    // Arrow visibility
+    document.getElementById('lbPrev').style.opacity = lbIndex === 0 ? '0.2' : '1';
+    document.getElementById('lbNext').style.opacity = lbIndex === filteredMedia.length - 1 ? '0.2' : '1';
+  }
+
+  function lbNavigate(dir) {
+    const newIdx = lbIndex + dir;
+    if (newIdx < 0 || newIdx >= filteredMedia.length) return;
+    // Pause current video
+    const vid = document.querySelector('#lbMedia video');
+    if (vid) vid.pause();
+    lbIndex = newIdx;
+    showLightboxItem();
+  }
+
+  // ─── TOUCH SWIPE FOR LIGHTBOX ─────────────────────────────────
+  const lbWrap = document.getElementById('lbMediaWrap');
+  lbWrap.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  lbWrap.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+      lbNavigate(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  // ─── KEYBOARD NAV ─────────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') lbNavigate(1);
+    if (e.key === 'ArrowLeft')  lbNavigate(-1);
+    if (e.key === 'Escape')     closeLightbox();
+  });
+
+  // ─── LIGHTBOX CONTROLS ────────────────────────────────────────
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => lbNavigate(-1));
+  document.getElementById('lbNext').addEventListener('click', () => lbNavigate(1));
+  // Close on backdrop click (but not on media)
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  });
+
+  // ─── FILTER BAR ───────────────────────────────────────────────
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const btn = e.target.closest('.tag-btn');
+    if (btn) applyFilter(btn.dataset.tag);
+  });
+
+  // ─── INTERSECTION OBSERVER (fade-in) ─────────────────────────
+  function initIntersectionObserver() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => io.observe(el));
+  }
+
+  // ─── PWA INSTALL ──────────────────────────────────────────────
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').classList.add('show');
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installBanner').classList.remove('show');
+  });
+  document.getElementById('installDismiss').addEventListener('click', () => {
+    document.getElementById('installBanner').classList.remove('show');
+  });
+
+  // ─── SERVICE WORKER ───────────────────────────────────────────
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(console.warn);
+  }
+
+  // ─── PROGRESS BAR ANIMATE ─────────────────────────────────────
+  // Trigger CSS transition after load
+  setTimeout(() => {
+    document.getElementById('progressFill').style.width = '50%';
+  }, 300);
+
+  // ─── LOAD DATA ────────────────────────────────────────────────
+  fetch('./media.json')
+    .then(r => r.json())
+    .then(data => {
+      allMedia = data.sort((a, b) => new Date(a.date) - new Date(b.date));
+      filteredMedia = allMedia;
+      renderTimeline(filteredMedia);
+    })
+    .catch(err => {
+      console.error('Failed to load media.json:', err);
+      document.getElementById('loadingState').innerHTML = `
+        <div style="text-align:center;color:var(--text-muted);padding:40px">
+          <div style="font-size:32px;margin-bottom:12px">⚠️</div>
+          <div style="font-family:var(--font-mono);font-size:12px">COULD NOT LOAD MEDIA</div>
+          <div style="font-size:13px;margin-top:8px">Make sure media.json is in the same folder</div>
+        </div>
+      `;
+    });
+</script>
+</body>
+</html>

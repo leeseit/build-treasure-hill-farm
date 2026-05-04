@@ -1,0 +1,425 @@
+[
+  {
+    "id": "001",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-02-12_15-21-11_384.jpg",
+    "date": "2026-02-12",
+    "caption": "Closing day! Signing the papers at the title company",
+    "tags": ["milestone"]
+  },
+  {
+    "id": "002",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-02-12_15-47-00_343.jpg",
+    "date": "2026-02-12",
+    "caption": "It's official! Selfie at Byway Title Services after closing",
+    "tags": ["milestone"]
+  },
+  {
+    "id": "003",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_09-19-28_388.jpg",
+    "date": "2026-03-05",
+    "caption": "Bulldozer arriving on the trailer -- site prep day is here!",
+    "tags": ["site-prep", "bulldozer", "heavy-equipment", "delivery"]
+  },
+  {
+    "id": "004",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_12-48-23_869.jpg",
+    "date": "2026-03-05",
+    "caption": "Skid steer grading the hilltop with the mountain view behind",
+    "tags": ["site-prep", "heavy-equipment", "panorama"]
+  },
+  {
+    "id": "005",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_12-50-14_810.jpg",
+    "date": "2026-03-05",
+    "caption": "CAT bulldozer and compactor working the red clay",
+    "tags": ["site-prep", "bulldozer", "compactor", "heavy-equipment"]
+  },
+  {
+    "id": "006",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_12-51-05_013.jpg",
+    "date": "2026-03-05",
+    "caption": "Wide view of the build site taking shape with heavy equipment at work",
+    "tags": ["site-prep", "bulldozer", "heavy-equipment", "panorama"]
+  },
+  {
+    "id": "007",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_18-34-55_173.jpg",
+    "date": "2026-03-05",
+    "caption": "Sunset over the freshly graded site -- what a view!",
+    "tags": ["site-prep", "panorama", "progress-shot"]
+  },
+  {
+    "id": "008",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-05_18-43-44_376.jpg",
+    "date": "2026-03-05",
+    "caption": "Little man checking out the Case TR340B at sunset",
+    "tags": ["site-prep", "heavy-equipment"]
+  },
+  {
+    "id": "009",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-18_19-26-46_991.jpg",
+    "date": "2026-03-18",
+    "caption": "Kids exploring the new driveway cut through the woods",
+    "tags": ["site-prep"]
+  },
+  {
+    "id": "010",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-18_19-33-58_118.jpg",
+    "date": "2026-03-18",
+    "caption": "The boys checking out the excavator up close",
+    "tags": ["site-prep", "excavator", "heavy-equipment"]
+  },
+  {
+    "id": "011",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-18_19-35-59_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-18_19-35-59_000_thumb.jpg",
+    "date": "2026-03-18",
+    "caption": "Walking the freshly cut driveway path through the trees",
+    "tags": ["site-prep"]
+  },
+  {
+    "id": "012",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_10-44-48_402.jpg",
+    "date": "2026-03-19",
+    "caption": "Driveway grading and drainage work in progress",
+    "tags": ["site-prep", "excavation"]
+  },
+  {
+    "id": "013",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_14-41-59_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_14-41-59_000_thumb.jpg",
+    "date": "2026-03-19",
+    "caption": "CAT bulldozer pushing earth on the hillside -- clearing the build pad",
+    "tags": ["site-prep", "bulldozer", "heavy-equipment"]
+  },
+  {
+    "id": "014",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_14-52-17_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_14-52-17_000_thumb.jpg",
+    "date": "2026-03-19",
+    "caption": "Bulldozer grading the driveway approach",
+    "tags": ["site-prep", "bulldozer", "heavy-equipment"]
+  },
+  {
+    "id": "015",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-19_15-08-10_515.jpg",
+    "date": "2026-03-19",
+    "caption": "Cleared and graded build site with the red-roof barn in the distance",
+    "tags": ["site-prep", "panorama", "milestone"]
+  },
+  {
+    "id": "016",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-23_09-57-35_422.jpg",
+    "date": "2026-03-23",
+    "caption": "Excavation in progress -- skid steer moving dirt on the hilltop",
+    "tags": ["excavation", "heavy-equipment"]
+  },
+  {
+    "id": "017",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-23_10-37-18_689.jpg",
+    "date": "2026-03-23",
+    "caption": "Kids conquering the gravel pile -- king of the mountain!",
+    "tags": ["site-prep", "delivery"]
+  },
+  {
+    "id": "018",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-23_10-51-40_292.jpg",
+    "date": "2026-03-23",
+    "caption": "Family selfie at the build site -- the whole crew came out!",
+    "tags": ["milestone"]
+  },
+  {
+    "id": "019",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-25_15-13-17_576.jpg",
+    "date": "2026-03-25",
+    "caption": "Working remote with a view -- laptop overlooking the build site",
+    "tags": ["site-prep", "panorama"]
+  },
+  {
+    "id": "020",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-25_19-06-09_448.jpg",
+    "date": "2026-03-25",
+    "caption": "Foundation forms laid out at sunset -- the footprint of our house!",
+    "tags": ["foundation", "footings", "panorama", "milestone"]
+  },
+  {
+    "id": "021",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-26_11-09-21_838.jpg",
+    "date": "2026-03-26",
+    "caption": "Footing forms and trenches dug -- the house outline is taking shape",
+    "tags": ["foundation", "footings"]
+  },
+  {
+    "id": "022",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-29_19-52-14_039.jpg",
+    "date": "2026-03-29",
+    "caption": "Stunning sunset over the foundation forms -- this view never gets old",
+    "tags": ["foundation", "footings", "panorama"]
+  },
+  {
+    "id": "023",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-29_20-10-11_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-03-29_20-10-11_000_thumb.jpg",
+    "date": "2026-03-29",
+    "caption": "Excited selfie video at the build site -- it's really happening!",
+    "tags": ["milestone"]
+  },
+  {
+    "id": "024",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/temp1.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/temp1_thumb.jpg",
+    "date": "2026-04-01",
+    "caption": "Crew working on foundation prep -- skid steer and forms going in",
+    "tags": ["foundation", "heavy-equipment"]
+  },
+  {
+    "id": "025",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-01_14-36-01_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-01_14-36-01_000_thumb.jpg",
+    "date": "2026-04-01",
+    "caption": "First lumber delivery -- unloading from the flatbed!",
+    "tags": ["framing", "delivery", "lumber"]
+  },
+  {
+    "id": "026",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_08-26-28_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_08-26-28_000_thumb.jpg",
+    "date": "2026-04-02",
+    "caption": "Kubota skid steer hauling steel beams around the site",
+    "tags": ["foundation", "heavy-equipment", "delivery"]
+  },
+  {
+    "id": "027",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_11-30-15_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_11-30-15_000_thumb.jpg",
+    "date": "2026-04-02",
+    "caption": "Kubota moving materials into position on the build pad",
+    "tags": ["foundation", "heavy-equipment"]
+  },
+  {
+    "id": "028",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_14-58-39_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-02_14-58-39_000_thumb.jpg",
+    "date": "2026-04-02",
+    "caption": "The boys playing at the foundation -- future homeowners inspecting the work!",
+    "tags": ["foundation", "footings"]
+  },
+  {
+    "id": "029",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-03_13-34-50_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-03_13-34-50_000_thumb.jpg",
+    "date": "2026-04-03",
+    "caption": "Pole barn is finished -- black and white metal siding looking sharp!",
+    "tags": ["progress-shot"]
+  },
+  {
+    "id": "030",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-03_19-50-42_609.jpg",
+    "date": "2026-04-03",
+    "caption": "Standing in front of our future home -- vapor barrier and gravel ready for the pour",
+    "tags": ["foundation", "slab", "milestone"]
+  },
+  {
+    "id": "031",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-03_20-05-19_474.jpg",
+    "date": "2026-04-03",
+    "caption": "Slab prep complete -- vapor barrier down, forms set, ready for concrete",
+    "tags": ["foundation", "slab", "panorama"]
+  },
+  {
+    "id": "032",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-03_20-07-00_745.jpg",
+    "date": "2026-04-03",
+    "caption": "Sunset panorama of the slab prep -- gravel base and vapor barrier for miles",
+    "tags": ["foundation", "slab", "panorama"]
+  },
+  {
+    "id": "033",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-04_06-32-51_813.jpg",
+    "date": "2026-04-04",
+    "caption": "Concrete pour under the moonlight! Pump truck working through the night",
+    "tags": ["foundation", "slab", "concrete", "concrete-pump", "heavy-equipment", "milestone"]
+  },
+  {
+    "id": "034",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-04_08-23-31_598.jpg",
+    "date": "2026-04-04",
+    "caption": "Concrete pump truck pouring the slab -- first light of pour day!",
+    "tags": ["foundation", "slab", "concrete", "concrete-pump", "heavy-equipment"]
+  },
+  {
+    "id": "035",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/gopr0154_web.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/gopr0154_web_thumb.jpg",
+    "date": "2026-04-04",
+    "caption": "GoPro timelapse of the slab pour -- concrete pump in action all day!",
+    "tags": ["foundation", "slab", "concrete", "concrete-pump", "heavy-equipment", "milestone"]
+  },
+  {
+    "id": "036",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-05_15-35-31_302.jpg",
+    "date": "2026-04-05",
+    "caption": "Slab is poured and curing -- the foundation is done!",
+    "tags": ["foundation", "slab", "concrete", "milestone", "panorama"]
+  },
+  {
+    "id": "038",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-15_16-39-32_765.jpg",
+    "date": "2026-04-15",
+    "caption": "Wall panels delivered on the flatbed -- framing materials are here!",
+    "tags": ["framing", "delivery", "lumber"]
+  },
+  {
+    "id": "039",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-16_16-05-23_383.jpg",
+    "date": "2026-04-16",
+    "caption": "Close-up of the pre-built wall panels -- numbered and ready to go up",
+    "tags": ["framing", "lumber"]
+  },
+  {
+    "id": "040",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-16_19-55-45_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-16_19-55-45_000_thumb.jpg",
+    "date": "2026-04-16",
+    "caption": "Little buddy sitting on the lumber stack watching the sunset",
+    "tags": ["framing", "lumber"]
+  },
+  {
+    "id": "041",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-16_19-58-23_102.jpg",
+    "date": "2026-04-16",
+    "caption": "Dad and son walking the finished slab at golden hour",
+    "tags": ["foundation", "slab", "milestone"]
+  },
+  {
+    "id": "042",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-16_20-00-38_686.jpg",
+    "date": "2026-04-16",
+    "caption": "Sunset over the slab with lumber stacked and ready for framing",
+    "tags": ["foundation", "slab", "panorama"]
+  },
+  {
+    "id": "043",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-17_12-59-48_543.jpg",
+    "date": "2026-04-17",
+    "caption": "Another big lumber delivery -- truck loaded with framing material",
+    "tags": ["framing", "delivery", "lumber"]
+  },
+  {
+    "id": "044",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-17_13-08-31_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-17_13-08-31_000_thumb.jpg",
+    "date": "2026-04-17",
+    "caption": "Forklift unloading lumber from the delivery truck",
+    "tags": ["framing", "delivery", "lumber", "heavy-equipment"]
+  },
+  {
+    "id": "045",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-17_13-38-40_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-17_13-38-40_000_thumb.jpg",
+    "date": "2026-04-17",
+    "caption": "Lumber being staged on the slab -- forklift and delivery truck at work",
+    "tags": ["framing", "delivery", "lumber", "heavy-equipment", "panorama"]
+  },
+  {
+    "id": "046",
+    "type": "video",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-18_17-21-34_000.mp4",
+    "poster": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-18_17-21-34_000_thumb.jpg",
+    "date": "2026-04-18",
+    "caption": "Driving up the gravel driveway to the property -- the approach is coming together",
+    "tags": ["site-prep"]
+  },
+  {
+    "id": "047",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-18_17-28-05_778.jpg",
+    "date": "2026-04-18",
+    "caption": "Framing has started! First floor walls going up on the slab",
+    "tags": ["framing", "milestone"]
+  },
+  {
+    "id": "048",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-20_19-22-16_740.jpg",
+    "date": "2026-04-20",
+    "caption": "Major framing progress -- walls up and roof trusses going in!",
+    "tags": ["framing", "roof-structure", "panorama", "milestone"]
+  },
+  {
+    "id": "049",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-25_13-46-11_274.jpg",
+    "date": "2026-04-25",
+    "caption": "Timber frame porch, house wrap on, and roof structure taking shape",
+    "tags": ["framing", "roof-structure", "panorama", "progress-shot"]
+  },
+  {
+    "id": "050",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-27_19-52-45_846.jpg",
+    "date": "2026-04-27",
+    "caption": "Evening visit to the build site with the beautiful farm backdrop",
+    "tags": ["progress-shot"]
+  },
+  {
+    "id": "051",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-27_20-01-35_267.jpg",
+    "date": "2026-04-27",
+    "caption": "House at Treasure Hill Farm at sunset -- house wrap on, chimney chase up, porch framed!",
+    "tags": ["framing", "roof-structure", "panorama", "milestone", "progress-shot"]
+  },
+  {
+    "id": "052",
+    "type": "image",
+    "src": "https://d1ur0l5krpgmpf.cloudfront.net/2026-04-30_15-04-22_693.jpg",
+    "date": "2026-04-30",
+    "caption": "Truck and trailer at the site -- work continues on the house at Treasure Hill Farm",
+    "tags": ["progress-shot"]
+  }
+]
